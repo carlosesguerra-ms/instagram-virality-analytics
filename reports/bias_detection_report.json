@@ -1,0 +1,208 @@
+{
+  "suite_name": "module3_representation_bias_suite",
+  "total_records": 6601,
+  "unique_hashed_authors": 805,
+  "dimensions": [
+    {
+      "dimension": "media_type_label",
+      "min_disparate_impact_ratio": 0.997,
+      "four_fifths_status": "PASS",
+      "groups": [
+        {
+          "media_type_label": "Carousel",
+          "post_count": 2151,
+          "positive_count": 431,
+          "positive_rate": 0.200371920037192,
+          "share_pct": 32.59,
+          "positive_rate_pct": 20.04,
+          "disparate_impact_ratio": 0.997,
+          "parity_flag": "PASS"
+        },
+        {
+          "media_type_label": "Photo",
+          "post_count": 1055,
+          "positive_count": 212,
+          "positive_rate": 0.2009478672985782,
+          "share_pct": 15.98,
+          "positive_rate_pct": 20.09,
+          "disparate_impact_ratio": 1.0,
+          "parity_flag": "PASS"
+        },
+        {
+          "media_type_label": "Video/Reel",
+          "post_count": 3395,
+          "positive_count": 680,
+          "positive_rate": 0.20029455081001474,
+          "share_pct": 51.43,
+          "positive_rate_pct": 20.03,
+          "disparate_impact_ratio": 0.997,
+          "parity_flag": "PASS"
+        }
+      ]
+    },
+    {
+      "dimension": "creator_tier",
+      "min_disparate_impact_ratio": 0.66,
+      "four_fifths_status": "WARNING",
+      "groups": [
+        {
+          "creator_tier": "Macro (100K-1M)",
+          "post_count": 700,
+          "positive_count": 183,
+          "positive_rate": 0.26142857142857145,
+          "share_pct": 10.6,
+          "positive_rate_pct": 26.14,
+          "disparate_impact_ratio": 1.0,
+          "parity_flag": "PASS"
+        },
+        {
+          "creator_tier": "Mega (1M+)",
+          "post_count": 244,
+          "positive_count": 53,
+          "positive_rate": 0.21721311475409835,
+          "share_pct": 3.7,
+          "positive_rate_pct": 21.72,
+          "disparate_impact_ratio": 0.831,
+          "parity_flag": "SMALL_CELL_WARNING"
+        },
+        {
+          "creator_tier": "Micro (10K-100K)",
+          "post_count": 1822,
+          "positive_count": 359,
+          "positive_rate": 0.19703622392974754,
+          "share_pct": 27.6,
+          "positive_rate_pct": 19.7,
+          "disparate_impact_ratio": 0.754,
+          "parity_flag": "WARNING_BELOW_0.80"
+        },
+        {
+          "creator_tier": "Nano (<10K)",
+          "post_count": 1350,
+          "positive_count": 299,
+          "positive_rate": 0.22148148148148147,
+          "share_pct": 20.45,
+          "positive_rate_pct": 22.15,
+          "disparate_impact_ratio": 0.847,
+          "parity_flag": "PASS"
+        },
+        {
+          "creator_tier": "Unlinked_Followers",
+          "post_count": 2485,
+          "positive_count": 429,
+          "positive_rate": 0.17263581488933602,
+          "share_pct": 37.65,
+          "positive_rate_pct": 17.26,
+          "disparate_impact_ratio": 0.66,
+          "parity_flag": "WARNING_BELOW_0.80"
+        }
+      ]
+    },
+    {
+      "dimension": "language_group",
+      "min_disparate_impact_ratio": 0.976,
+      "four_fifths_status": "PASS",
+      "groups": [
+        {
+          "language_group": "English",
+          "post_count": 4322,
+          "positive_count": 859,
+          "positive_rate": 0.1987505784359093,
+          "share_pct": 65.47,
+          "positive_rate_pct": 19.88,
+          "disparate_impact_ratio": 0.976,
+          "parity_flag": "PASS"
+        },
+        {
+          "language_group": "Non-English",
+          "post_count": 2279,
+          "positive_count": 464,
+          "positive_rate": 0.20359806932865293,
+          "share_pct": 34.53,
+          "positive_rate_pct": 20.36,
+          "disparate_impact_ratio": 1.0,
+          "parity_flag": "PASS"
+        }
+      ]
+    },
+    {
+      "dimension": "posted_year",
+      "min_disparate_impact_ratio": 0.732,
+      "four_fifths_status": "WARNING",
+      "groups": [
+        {
+          "posted_year": 2022,
+          "post_count": 520,
+          "positive_count": 94,
+          "positive_rate": 0.18076923076923077,
+          "share_pct": 7.88,
+          "positive_rate_pct": 18.08,
+          "disparate_impact_ratio": 0.761,
+          "parity_flag": "WARNING_BELOW_0.80"
+        },
+        {
+          "posted_year": 2023,
+          "post_count": 455,
+          "positive_count": 92,
+          "positive_rate": 0.2021978021978022,
+          "share_pct": 6.89,
+          "positive_rate_pct": 20.22,
+          "disparate_impact_ratio": 0.852,
+          "parity_flag": "PASS"
+        },
+        {
+          "posted_year": 2024,
+          "post_count": 650,
+          "positive_count": 129,
+          "positive_rate": 0.19846153846153847,
+          "share_pct": 9.85,
+          "positive_rate_pct": 19.85,
+          "disparate_impact_ratio": 0.836,
+          "parity_flag": "PASS"
+        },
+        {
+          "posted_year": 2025,
+          "post_count": 2249,
+          "positive_count": 534,
+          "positive_rate": 0.23743886171631837,
+          "share_pct": 34.07,
+          "positive_rate_pct": 23.74,
+          "disparate_impact_ratio": 1.0,
+          "parity_flag": "PASS"
+        },
+        {
+          "posted_year": 2026,
+          "post_count": 2727,
+          "positive_count": 474,
+          "positive_rate": 0.17381738173817382,
+          "share_pct": 41.31,
+          "positive_rate_pct": 17.38,
+          "disparate_impact_ratio": 0.732,
+          "parity_flag": "WARNING_BELOW_0.80"
+        }
+      ]
+    }
+  ],
+  "structural_missingness_audit": {
+    "followers": {
+      "null_count": 2485,
+      "null_pct": 37.65
+    },
+    "views": {
+      "null_count": 3213,
+      "null_pct": 48.67
+    },
+    "fashion_visual_style": {
+      "null_count": 3915,
+      "null_pct": 59.31
+    },
+    "language": {
+      "null_count": 130,
+      "null_pct": 1.97
+    }
+  },
+  "mitigations_enforced": [
+    "Format-stratified labeling balances 20.0% Top-20% baseline across Reels (51.4%), Carousels (32.6%), and Photos (16.0%).",
+    "37.65% unlinked followers preserved without zero-imputation; missingness-aware tier audit excludes followers from Tier-1 Core Predictors.",
+    "Mega tier (3.70% share) and 2026 partial-year drift (DI=0.732 vs 2025) flagged for Module 4 GroupKFold + forward 2026 evaluation."
+  ]
+}
