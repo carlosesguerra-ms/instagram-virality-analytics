@@ -1,7 +1,7 @@
-# System Architecture Overview (Module 2 Plan)
+# System Architecture Overview (Updated in Module 3 — Sprint 1)
 
-1. **Ingestion & DVC Storage (`data/raw/`)**: Anonymized public scrape snapshots (`ig_posts.parquet`: 105,511 raw rows; `ig_users.parquet`: 121,278 rows) tracked via DVC hashes.
-2. **Preparation & Anti-Leakage Firewall (`src/data_pipeline.py`)**: Pseudonymizes creator usernames via SHA-256 (`acct_*`), deduplicates Carousel slides (105,511 raw rows -> 53,930 unique post codes -> >=5,000 multi-post cohort), and drops post-publish engagement/geo/PII columns from model inputs.
-3. **Feature & Baseline Store (`src/features.py`)**: Computes Leave-One-Out (LOO) within-account weighted lift targets and builds strictly pre-publish caption, CTA, format, and audited visual overlay/mood indicators.
-4. **Validation, Modeling & XAI (`src/train_evaluate.py`)**: Enforces 5-fold `GroupKFold` (disjoint `author_id_hash`) plus forward 2026 temporal holdout using LightGBM, regularized linear models, and TreeSHAP attributions logged in MLflow.
-5. **Fairness Audit & Prescriptive UI (`src/fairness_audit.py`, `app/`)**: Verifies parity across Nano (<10K), Micro (10K-100K), Macro (100K-1M), and Mega (1M+) creator tiers prior to deploying the advisory creative ranker.
+1. **Stage 1 — Ingestion & Temporal/Spam Filtering (`src/data_pipeline.py`)**: Reads `ig_posts.parquet` (`105,511 x 58`) + `ig_users.parquet` (`121,278 x 10`), drops 198 invalid dates, pre-2022 posts, `1,401` spam rows, and `54,607` duplicate flags -> **`38,361` clean joined rows x `68` cols** (`17,875` creators).
+2. **Stage 2 — Carousel Slide Deduplication (`stage2_deduplicate_carousels`)**: Collapses `_1, _2` slide expansions to **`35,800` unique posts** preserving VLM-annotated primary slides.
+3. **Stage 3 — LOO Longitudinal Baselines (`compute_loo_account_baselines`)**: Filters `>=5` clean posts/account (`14,448` rows / `1,330` creators) and computes strict Leave-One-Out (`j != i`) weighted log-lift.
+4. **Stage 4 — VLM Slice, Anonymization & Firewall (`stage4_slice_targets_and_anonymize`)**: Outputs **`6,601` posts x `58` cols** across **`805` SHA-256 hashed authors** (`acct_*`), dropping all direct PII, geo coordinates, and dead columns while locking the Pre-Publish Allowlist Gate.
+5. **Stage 5 — Validation, Bias Suite & Audit (`gx/`, `fairness_audit.py`, `audit_logger.py`)**: Runs 16 Great Expectations rules (100% pass), checks four-fifths Disparate Impact parity across Formats/Tiers/Language/Year, and logs immutable SHA-256 lineage to `logs/privacy_audit.jsonl`.

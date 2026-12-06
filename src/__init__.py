@@ -1,1 +1,1 @@
-"""Core package for pre-publish Instagram creative analytics (BAN6800)."""
+"""BAN6800 Capstone Pipeline Package (Module 3 — Sprint 1)."""
