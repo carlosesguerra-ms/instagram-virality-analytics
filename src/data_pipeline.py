@@ -145,7 +145,8 @@ def compute_loo_account_baselines(dedup_df: pd.DataFrame, min_posts: int = 5) ->
     c5["loo_std_lift"] = loo_std
     c5["engagement_z_score_loo"] = (c5["engagement_lift_composite"] - loo_mean) / np.clip(loo_std, 0.15, None)
 
-    c5["log_views"] = np.where(c5["views"].notna() & (c5["views"] > 0), np.log1p(c5["views"]), np.nan)
+    views_num = pd.to_numeric(c5["views"], errors="coerce")
+    c5["log_views"] = np.where(views_num.notna() & (views_num > 0), np.log1p(views_num), np.nan)
     has_v = c5["log_views"].notna()
     c5["lift_log_views"] = np.nan
     if has_v.any():

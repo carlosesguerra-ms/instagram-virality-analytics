@@ -1,0 +1,177 @@
+{
+  "suite_name": "instagram_virality_m3_suite",
+  "asset_path": "capstone_instagram_final.parquet",
+  "evaluated_at_utc": "2026-12-06T02:21:07.135900+00:00",
+  "success": false,
+  "statistics": {
+    "evaluated_expectations": 16,
+    "successful_expectations": 15,
+    "unsuccessful_expectations": 1,
+    "success_percent": 93.75
+  },
+  "results": [
+    {
+      "expectation_type": "expect_table_row_count_to_be_between",
+      "column": "(table)",
+      "kwargs": {
+        "min_value": 5000,
+        "max_value": 15000
+      },
+      "success": true,
+      "observed_value": "6,601 rows"
+    },
+    {
+      "expectation_type": "expect_table_column_count_to_equal",
+      "column": "(table)",
+      "kwargs": {
+        "value": 58
+      },
+      "success": true,
+      "observed_value": "58 columns"
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_unique",
+      "column": "code",
+      "kwargs": {
+        "column": "code"
+      },
+      "success": true,
+      "observed_value": "6,601 unique / 0 duplicates"
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "column": "code",
+      "kwargs": {
+        "column": "code"
+      },
+      "success": true,
+      "observed_value": "0 nulls (100.0% complete)"
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "column": "author_id_hash",
+      "kwargs": {
+        "column": "author_id_hash"
+      },
+      "success": true,
+      "observed_value": "0 nulls (100.0% complete)"
+    },
+    {
+      "expectation_type": "expect_column_values_to_match_regex",
+      "column": "author_id_hash",
+      "kwargs": {
+        "column": "author_id_hash",
+        "regex": "^acct_[0-9a-f]{12}$"
+      },
+      "success": true,
+      "observed_value": "6,601/6,601 match ^acct_[0-9a-f]{12}$"
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_in_set",
+      "column": "media_type_label",
+      "kwargs": {
+        "column": "media_type_label",
+        "value_set": [
+          "Video/Reel",
+          "Carousel",
+          "Photo"
+        ]
+      },
+      "success": true,
+      "observed_value": "Values=['Carousel', 'Photo', 'Video/Reel']"
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_in_set",
+      "column": "is_viral_format_top20",
+      "kwargs": {
+        "column": "is_viral_format_top20",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "success": true,
+      "observed_value": "Values=[0, 1]"
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "column": "quality_score",
+      "kwargs": {
+        "column": "quality_score",
+        "min_value": 1,
+        "max_value": 10
+      },
+      "success": true,
+      "observed_value": "min=1.00, max=9.00"
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "column": "acct_total_clean_posts",
+      "kwargs": {
+        "column": "acct_total_clean_posts",
+        "min_value": 5,
+        "max_value": 5000
+      },
+      "success": true,
+      "observed_value": "min=5.00, max=154.00"
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "column": "posted_year",
+      "kwargs": {
+        "column": "posted_year",
+        "min_value": 2022,
+        "max_value": 2026
+      },
+      "success": true,
+      "observed_value": "min=2022.00, max=2026.00"
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "column": "engagement_lift_composite",
+      "kwargs": {
+        "column": "engagement_lift_composite"
+      },
+      "success": true,
+      "observed_value": "0 nulls (100.0% complete)"
+    },
+    {
+      "expectation_type": "expect_column_to_not_exist",
+      "column": "username",
+      "kwargs": {
+        "column": "username"
+      },
+      "success": true,
+      "observed_value": "Absent (PII stripped)"
+    },
+    {
+      "expectation_type": "expect_column_to_not_exist",
+      "column": "location_lat",
+      "kwargs": {
+        "column": "location_lat"
+      },
+      "success": true,
+      "observed_value": "Absent (PII stripped)"
+    },
+    {
+      "expectation_type": "expect_column_to_not_exist",
+      "column": "location_lng",
+      "kwargs": {
+        "column": "location_lng"
+      },
+      "success": true,
+      "observed_value": "Absent (PII stripped)"
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "column": "post_age_days",
+      "kwargs": {
+        "column": "post_age_days",
+        "min_value": 0,
+        "max_value": 3650
+      },
+      "success": false,
+      "observed_value": "min=-0.33, max=1514.96"
+    }
+  ]
+}

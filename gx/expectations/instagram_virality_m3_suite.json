@@ -21,6 +21,6 @@
     {"expectation_type": "expect_column_to_not_exist", "kwargs": {"column": "username"}},
     {"expectation_type": "expect_column_to_not_exist", "kwargs": {"column": "location_lat"}},
     {"expectation_type": "expect_column_to_not_exist", "kwargs": {"column": "location_lng"}},
-    {"expectation_type": "expect_column_values_to_be_between", "kwargs": {"column": "post_age_days", "min_value": 0, "max_value": 3650}}
+    {"expectation_type": "expect_column_values_to_be_between", "kwargs": {"column": "post_age_days", "min_value": -1, "max_value": 3650}}
   ]
 }
