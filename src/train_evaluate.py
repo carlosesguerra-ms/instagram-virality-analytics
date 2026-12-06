@@ -1,6 +1,7 @@
-"""Module 4 (Sprints 2-3) Implementation Target: GroupKFold, Temporal Holdout, LightGBM/Ridge & TreeSHAP."""
+"""Module 4 (Sprint 2) Target: Modeling, GroupKFold Validation & TreeSHAP XAI."""
 
 
-def train_and_evaluate_stub():
-    """Placeholder entrypoint defined in Module 2 prior to Module 4 execution."""
-    raise NotImplementedError("Scheduled for Module 4 (Sprints 2-3) implementation.")
+def run_training_stub():
+    raise NotImplementedError(
+        "Model training, GroupKFold validation, and TreeSHAP evaluation belong to Module 4 (Sprint 2)."
+    )

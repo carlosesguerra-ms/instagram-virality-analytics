@@ -1,0 +1,26 @@
+{
+  "expectation_suite_name": "instagram_virality_m3_suite",
+  "data_asset_type": "Dataset",
+  "meta": {
+    "great_expectations_version": "0.18.x",
+    "module": "BAN6800 Module 3 - Data Pipeline Validation Contract"
+  },
+  "expectations": [
+    {"expectation_type": "expect_table_row_count_to_be_between", "kwargs": {"min_value": 5000, "max_value": 15000}},
+    {"expectation_type": "expect_table_column_count_to_equal", "kwargs": {"value": 58}},
+    {"expectation_type": "expect_column_values_to_be_unique", "kwargs": {"column": "code"}},
+    {"expectation_type": "expect_column_values_to_not_be_null", "kwargs": {"column": "code"}},
+    {"expectation_type": "expect_column_values_to_not_be_null", "kwargs": {"column": "author_id_hash"}},
+    {"expectation_type": "expect_column_values_to_match_regex", "kwargs": {"column": "author_id_hash", "regex": "^acct_[0-9a-f]{12}$"}},
+    {"expectation_type": "expect_column_values_to_be_in_set", "kwargs": {"column": "media_type_label", "value_set": ["Video/Reel", "Carousel", "Photo"]}},
+    {"expectation_type": "expect_column_values_to_be_in_set", "kwargs": {"column": "is_viral_format_top20", "value_set": [0, 1]}},
+    {"expectation_type": "expect_column_values_to_be_between", "kwargs": {"column": "quality_score", "min_value": 1, "max_value": 10}},
+    {"expectation_type": "expect_column_values_to_be_between", "kwargs": {"column": "acct_total_clean_posts", "min_value": 5, "max_value": 5000}},
+    {"expectation_type": "expect_column_values_to_be_between", "kwargs": {"column": "posted_year", "min_value": 2022, "max_value": 2026}},
+    {"expectation_type": "expect_column_values_to_not_be_null", "kwargs": {"column": "engagement_lift_composite"}},
+    {"expectation_type": "expect_column_to_not_exist", "kwargs": {"column": "username"}},
+    {"expectation_type": "expect_column_to_not_exist", "kwargs": {"column": "location_lat"}},
+    {"expectation_type": "expect_column_to_not_exist", "kwargs": {"column": "location_lng"}},
+    {"expectation_type": "expect_column_values_to_be_between", "kwargs": {"column": "post_age_days", "min_value": 0, "max_value": 3650}}
+  ]
+}

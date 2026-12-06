@@ -1,0 +1,9 @@
+.git
+__pycache__/
+*.pyc
+logs/*.jsonl
+reports/*.json
+reports/*.html
+data/raw/*.parquet
+data/processed/*.parquet
+data/final/*.parquet
