@@ -1,0 +1,18 @@
+{
+  "model_name": "instagram-virality-champion",
+  "model_version": "v1.0.0",
+  "mlflow_registry_version": "1",
+  "mlflow_run_id": "ec5ca4a4849c4548a45ecdeebb0e1c2c",
+  "mlflow_experiment": "BAN6800-Instagram-Virality-Sprint2",
+  "champion_joblib": "models\\virality_champion_v1.joblib",
+  "baseline_joblib": "models\\virality_baseline_spline_v1.joblib",
+  "size_mb": 8.93,
+  "global_threshold": 0.205,
+  "tier_thresholds": {
+    "Nano (<10K)": 0.235,
+    "Micro (10K-100K)": 0.2075,
+    "Macro (100K-1M)": 0.175,
+    "Mega (1M+)": 0.18,
+    "Unlinked_Followers": 0.2025
+  }
+}
