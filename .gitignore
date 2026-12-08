@@ -1,13 +1,13 @@
-# Keep raw/processed Parquet & heavy model artifacts outside Git (tracked via DVC)
+# Keep raw/processed Parquet, large binary arrays & MLflow stores outside Git
 __pycache__/
 *.py[cod]
 *.parquet
 *.csv
 *.xlsx
-*.pkl
-*.joblib
+*.npy
+*.db
+mlruns/
 .venv/
 venv/
-mlruns/
 .pytest_cache/
 .DS_Store
