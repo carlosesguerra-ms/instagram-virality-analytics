@@ -1,0 +1,763 @@
+{
+  "global_treeshap": {
+    "top22_features": [
+      {
+        "feature": "seq_post_idx",
+        "mean_abs_shap_clf": 0.1756832285986266,
+        "mean_abs_shap_reg": 0.10460372070610467,
+        "std_shap_clf": 0.2013873044984344,
+        "family": "2_Within_Creator_Cadence_Novelty"
+      },
+      {
+        "feature": "fmt_x_goal_x_overlay",
+        "mean_abs_shap_clf": 0.13814475542512897,
+        "mean_abs_shap_reg": 0.0569175439955064,
+        "std_shap_clf": 0.16158617717806092,
+        "family": "4_Communicative_Intent_&_Mood"
+      },
+      {
+        "feature": "fmt_x_cat",
+        "mean_abs_shap_clf": 0.12238813740158147,
+        "mean_abs_shap_reg": 0.045599975551905515,
+        "std_shap_clf": 0.1543411223135369,
+        "family": "5_Visual_Editing_&_Subject"
+      },
+      {
+        "feature": "format_run_length",
+        "mean_abs_shap_clf": 0.08730157671447732,
+        "mean_abs_shap_reg": 0.012880588755427904,
+        "std_shap_clf": 0.09946619098275733,
+        "family": "2_Within_Creator_Cadence_Novelty"
+      },
+      {
+        "feature": "image_subcategory",
+        "mean_abs_shap_clf": 0.08233373866315956,
+        "mean_abs_shap_reg": 0.01435640996816088,
+        "std_shap_clf": 0.09889783429582617,
+        "family": "5_Visual_Editing_&_Subject"
+      },
+      {
+        "feature": "log_seq_post_idx",
+        "mean_abs_shap_clf": 0.07166468792718507,
+        "mean_abs_shap_reg": 0.045171832216077956,
+        "std_shap_clf": 0.08276236804392435,
+        "family": "2_Within_Creator_Cadence_Novelty"
+      },
+      {
+        "feature": "log_post_age_days",
+        "mean_abs_shap_clf": 0.06423038782039604,
+        "mean_abs_shap_reg": 0.08381131448863971,
+        "std_shap_clf": 0.0803974042457965,
+        "family": "1_Temporal_Snapshot_Controls"
+      },
+      {
+        "feature": "log_prior_posts_90d",
+        "mean_abs_shap_clf": 0.057830889529786066,
+        "mean_abs_shap_reg": 0.007860733085334477,
+        "std_shap_clf": 0.06829166445638837,
+        "family": "2_Within_Creator_Cadence_Novelty"
+      },
+      {
+        "feature": "month_cos",
+        "mean_abs_shap_clf": 0.05768076829793189,
+        "mean_abs_shap_reg": 0.005046990133415811,
+        "std_shap_clf": 0.06462403795587754,
+        "family": "1_Temporal_Snapshot_Controls"
+      },
+      {
+        "feature": "hour_cos",
+        "mean_abs_shap_clf": 0.05745316165251362,
+        "mean_abs_shap_reg": 0.010169712663121857,
+        "std_shap_clf": 0.06540375694172859,
+        "family": "1_Temporal_Snapshot_Controls"
+      },
+      {
+        "feature": "log_days_since_prev",
+        "mean_abs_shap_clf": 0.056063986984524056,
+        "mean_abs_shap_reg": 0.008137656448611452,
+        "std_shap_clf": 0.06224870075044187,
+        "family": "2_Within_Creator_Cadence_Novelty"
+      },
+      {
+        "feature": "prior_same_format_share",
+        "mean_abs_shap_clf": 0.04608249589246436,
+        "mean_abs_shap_reg": 0.016055096594693653,
+        "std_shap_clf": 0.049976384582323986,
+        "family": "2_Within_Creator_Cadence_Novelty"
+      },
+      {
+        "feature": "te_bin_fmt_x_cat",
+        "mean_abs_shap_clf": 0.043671170310232155,
+        "mean_abs_shap_reg": 0.008427417233432795,
+        "std_shap_clf": 0.053945312459936105,
+        "family": "5_Visual_Editing_&_Subject"
+      },
+      {
+        "feature": "log_format_run_length",
+        "mean_abs_shap_clf": 0.04076050996159269,
+        "mean_abs_shap_reg": 0.005764449569794188,
+        "std_shap_clf": 0.046118021899355176,
+        "family": "2_Within_Creator_Cadence_Novelty"
+      },
+      {
+        "feature": "svd_tag_00",
+        "mean_abs_shap_clf": 0.03602427163967952,
+        "mean_abs_shap_reg": 0.012517255022152259,
+        "std_shap_clf": 0.04319976988180742,
+        "family": "3_Multimodal_Text_VLM_Semantics"
+      },
+      {
+        "feature": "goal_x_overlay",
+        "mean_abs_shap_clf": 0.031112160943938483,
+        "mean_abs_shap_reg": 0.01246823960211938,
+        "std_shap_clf": 0.03626014091283622,
+        "family": "4_Communicative_Intent_&_Mood"
+      },
+      {
+        "feature": "fmt_x_goal",
+        "mean_abs_shap_clf": 0.030091205341601413,
+        "mean_abs_shap_reg": 0.02893245379157653,
+        "std_shap_clf": 0.037490519568459155,
+        "family": "4_Communicative_Intent_&_Mood"
+      },
+      {
+        "feature": "post_age_days",
+        "mean_abs_shap_clf": 0.029064338026267775,
+        "mean_abs_shap_reg": 0.0388813668314264,
+        "std_shap_clf": 0.0373146185222729,
+        "family": "1_Temporal_Snapshot_Controls"
+      },
+      {
+        "feature": "prior_caption_svd_novelty",
+        "mean_abs_shap_clf": 0.028985582886687847,
+        "mean_abs_shap_reg": 0.017095218997096262,
+        "std_shap_clf": 0.035091918960175286,
+        "family": "3_Multimodal_Text_VLM_Semantics"
+      },
+      {
+        "feature": "emoji_density",
+        "mean_abs_shap_clf": 0.026900552654962318,
+        "mean_abs_shap_reg": 0.004329000963574108,
+        "std_shap_clf": 0.0318544092968187,
+        "family": "6_Caption_Structure_Hooks_&_Lang"
+      },
+      {
+        "feature": "svd_tag_08",
+        "mean_abs_shap_clf": 0.023867743645255814,
+        "mean_abs_shap_reg": 0.013951749617210829,
+        "std_shap_clf": 0.032788286286637214,
+        "family": "3_Multimodal_Text_VLM_Semantics"
+      },
+      {
+        "feature": "svd_img_08",
+        "mean_abs_shap_clf": 0.02305297879829474,
+        "mean_abs_shap_reg": 0.008240980069818073,
+        "std_shap_clf": 0.030251286053856775,
+        "family": "3_Multimodal_Text_VLM_Semantics"
+      }
+    ],
+    "family_shares": [
+      {
+        "family": "2_Within_Creator_Cadence_Novelty",
+        "n_features": 23,
+        "sum_abs_shap_clf": 0.6649976548283403,
+        "sum_abs_shap_reg": 0.25508776200326033,
+        "share_clf_pct": 29.871187959832262,
+        "share_reg_pct": 28.633724386490396
+      },
+      {
+        "family": "3_Multimodal_Text_VLM_Semantics",
+        "n_features": 46,
+        "sum_abs_shap_clf": 0.5980384755921666,
+        "sum_abs_shap_reg": 0.21763077526515737,
+        "share_clf_pct": 26.863432648099398,
+        "share_reg_pct": 24.42915954894418
+      },
+      {
+        "family": "5_Visual_Editing_&_Subject",
+        "n_features": 23,
+        "sum_abs_shap_clf": 0.3255781164236326,
+        "sum_abs_shap_reg": 0.09562034331218722,
+        "share_clf_pct": 14.624720915457901,
+        "share_reg_pct": 10.733429681772678
+      },
+      {
+        "family": "4_Communicative_Intent_&_Mood",
+        "n_features": 10,
+        "sum_abs_shap_clf": 0.25578014248721836,
+        "sum_abs_shap_reg": 0.11700160279016326,
+        "share_clf_pct": 11.489449108810247,
+        "share_reg_pct": 13.133486376458707
+      },
+      {
+        "family": "1_Temporal_Snapshot_Controls",
+        "n_features": 10,
+        "sum_abs_shap_clf": 0.2308775618169577,
+        "sum_abs_shap_reg": 0.157970411553981,
+        "share_clf_pct": 10.370844159626987,
+        "share_reg_pct": 17.732254931145373
+      },
+      {
+        "family": "6_Caption_Structure_Hooks_&_Lang",
+        "n_features": 35,
+        "sum_abs_shap_clf": 0.15094568613668818,
+        "sum_abs_shap_reg": 0.04755387194998065,
+        "share_clf_pct": 6.780365208173216,
+        "share_reg_pct": 5.337945075188668
+      }
+    ],
+    "overlay_3way_interactions": [
+      {
+        "format": "Carousel",
+        "sentimental_goal": "Promotional_Conversion",
+        "overlay_1_shap": 0.4098,
+        "overlay_0_shap": -0.1281,
+        "delta_shap": 0.5379
+      },
+      {
+        "format": "Carousel",
+        "sentimental_goal": "Informational_Guide",
+        "overlay_1_shap": 0.2089,
+        "overlay_0_shap": -0.1428,
+        "delta_shap": 0.3517
+      },
+      {
+        "format": "Video/Reel",
+        "sentimental_goal": "Promotional_Conversion",
+        "overlay_1_shap": 0.3328,
+        "overlay_0_shap": -0.0555,
+        "delta_shap": 0.3883
+      },
+      {
+        "format": "Video/Reel",
+        "sentimental_goal": "Conversational_Hook",
+        "overlay_1_shap": 0.2568,
+        "overlay_0_shap": -0.1526,
+        "delta_shap": 0.4094
+      },
+      {
+        "format": "Photo",
+        "sentimental_goal": "Informational_Guide",
+        "overlay_1_shap": 0.2414,
+        "overlay_0_shap": -0.0305,
+        "delta_shap": 0.272
+      },
+      {
+        "format": "Video/Reel",
+        "sentimental_goal": "Aesthetic_Aspirational",
+        "overlay_1_shap": -0.3322,
+        "overlay_0_shap": 0.0113,
+        "delta_shap": -0.3435
+      }
+    ]
+  },
+  "local_shap_vs_lime_and_counterfactuals": [
+    {
+      "case_label": "Case A \u2014 True Positive (Nano Carousel Hit)",
+      "input_summary": {
+        "code": "DUDHQ6zDVAs",
+        "media_type_label": "Carousel",
+        "caption": "Nel 2026 viaggiare in Cina \u00e8 ancora pi\u00f9 facile Per i turisti italiani \u00e8 possibile entrare senza visto, per soggiorni fino a 30 giorni.\n\u00c8 il momento giusto per partire. La Cina ti aspetta #cina #travel #turismocinese #visitchina #viaggi",
+        "hashtags": [
+          "cina#travel#turismocinese#visitchina#viaggi"
+        ],
+        "image_description": "A promotional image featuring red Chinese lanterns with overlaid Italian text encouraging travel to China in 2026.",
+        "has_text_overlay": true,
+        "is_professional": true,
+        "quality_score": 8.0,
+        "mood": "festive",
+        "sentimental_goal": "Informational_Guide",
+        "image_category": "poster",
+        "language": "it",
+        "creator_tier": "Nano (<10K)",
+        "post_age_days": 13.58,
+        "posted_year": 2026,
+        "posted_month": 1,
+        "posted_dayofweek": 2,
+        "posted_hour_utc": 17,
+        "actual_is_viral_top20": 1,
+        "actual_engagement_lift": 2.0899,
+        "oof_ens_prob": 0.6659
+      },
+      "treeshap_and_counterfactual": {
+        "model_version": "v1.0.0",
+        "viral_probability": 0.2023,
+        "predicted_engagement_lift": -0.12,
+        "component_probabilities": {
+          "m1_spline_gam": 0.2814,
+          "m2_lightgbm": 0.3048,
+          "m3_multimodal_mlp": 0.3087
+        },
+        "decision_global": false,
+        "global_threshold": 0.205,
+        "creator_tier": "Nano (<10K)",
+        "decision_fairness_mitigated": false,
+        "tier_mitigated_threshold": 0.235,
+        "tier_reliability_warning": "Validated High-Precision Agency Zone (Nano/Micro ROC-AUC 0.721-0.742).",
+        "top_local_treeshap_drivers": [
+          {
+            "feature": "fmt_x_goal_x_overlay",
+            "shap_log_odds": 0.1712,
+            "direction": "positive"
+          },
+          {
+            "feature": "fmt_x_cat",
+            "shap_log_odds": 0.1613,
+            "direction": "positive"
+          },
+          {
+            "feature": "seq_post_idx",
+            "shap_log_odds": -0.1152,
+            "direction": "negative"
+          },
+          {
+            "feature": "format_run_length",
+            "shap_log_odds": 0.1113,
+            "direction": "positive"
+          },
+          {
+            "feature": "log_prior_posts_90d",
+            "shap_log_odds": -0.0729,
+            "direction": "negative"
+          },
+          {
+            "feature": "svd_cap_09",
+            "shap_log_odds": 0.0684,
+            "direction": "positive"
+          },
+          {
+            "feature": "goal_x_overlay",
+            "shap_log_odds": 0.0618,
+            "direction": "positive"
+          },
+          {
+            "feature": "te_reg_language_grp",
+            "shap_log_odds": 0.061,
+            "direction": "positive"
+          }
+        ],
+        "counterfactual_recommendations": [
+          {
+            "action": "Reframe Goal to Promotional_Conversion",
+            "new_probability": 0.2837,
+            "delta_probability": 0.0814,
+            "flips_to_viral": true
+          },
+          {
+            "action": "Reframe Goal to Conversational_Hook",
+            "new_probability": 0.2308,
+            "delta_probability": 0.0286,
+            "flips_to_viral": false
+          },
+          {
+            "action": "Add Explicit Comment Invitation Question",
+            "new_probability": 0.2288,
+            "delta_probability": 0.0266,
+            "flips_to_viral": false
+          },
+          {
+            "action": "Joint Playbook: Carousel + Info Guide + Text Hook + Comment CTA",
+            "new_probability": 0.2172,
+            "delta_probability": 0.015,
+            "flips_to_viral": false
+          }
+        ]
+      },
+      "lime_surrogate": {
+        "base_prob": 0.2023,
+        "local_r2_fidelity": 0.603,
+        "n_perturbations": 600,
+        "lime_weights": [
+          {
+            "feature": "utility_or_promo_goal",
+            "lime_weight": 0.02039,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "has_text_overlay",
+            "lime_weight": 0.01351,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "caption_comment_cta_hook",
+            "lime_weight": 0.01226,
+            "instance_value": 0.0
+          },
+          {
+            "feature": "format_is_carousel",
+            "lime_weight": 0.01152,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "is_professional_polish",
+            "lime_weight": 0.00733,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "quality_score",
+            "lime_weight": -0.00218,
+            "instance_value": 8.0
+          },
+          {
+            "feature": "format_switched",
+            "lime_weight": -0.0015,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "prior_posts_30d",
+            "lime_weight": -4e-05,
+            "instance_value": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "case_label": "Case B \u2014 False Positive (Video/Reel Info Miss)",
+      "input_summary": {
+        "code": "DS6fP9gDMSD",
+        "media_type_label": "Video/Reel",
+        "caption": "\u201d \u0e40\u0e21\u0e37\u0e2d\u0e07\u0e43\u0e19\u0e08\u0e35\u0e19 \u201c \u0e17\u0e35\u0e48\u0e44\u0e14\u0e49\u0e44\u0e1b\u0e15\u0e48\u0e2d 2026\n\u0e02\u0e2d\u0e22\u0e01 \u0e40\u0e0b\u0e35\u0e48\u0e22\u0e07\u0e44\u0e2e\u0e49 \u0e02\u0e36\u0e49\u0e19\u0e41\u0e17\u0e48\u0e19\u0e1a\u0e31\u0e25\u0e25\u0e31\u0e07\u0e01\u0e4c\u0e44\u0e21\u0e48\u0e21\u0e35\u0e43\u0e04\u0e23\u0e41\u0e17\u0e19\u0e40\u0e04\u0e49\u0e32\u0e44\u0e14\u0e49 #weihai #hangzhou #beijing #shanghai",
+        "hashtags": [
+          "weihai#hangzhou#beijing#shanghai"
+        ],
+        "image_description": "An image of a rusted ship stranded in a snowy coastal area with seagulls, overlaid with Thai text about a shipwreck in 2026.",
+        "has_text_overlay": true,
+        "is_professional": true,
+        "quality_score": 7.0,
+        "mood": "dramatic",
+        "sentimental_goal": "Informational_Guide",
+        "image_category": "poster",
+        "language": "th",
+        "creator_tier": "Unlinked_Followers",
+        "post_age_days": 48.09,
+        "posted_year": 2025,
+        "posted_month": 12,
+        "posted_dayofweek": 2,
+        "posted_hour_utc": 12,
+        "actual_is_viral_top20": 0,
+        "actual_engagement_lift": -0.2437,
+        "oof_ens_prob": 0.6637
+      },
+      "treeshap_and_counterfactual": {
+        "model_version": "v1.0.0",
+        "viral_probability": 0.2652,
+        "predicted_engagement_lift": 0.5609,
+        "component_probabilities": {
+          "m1_spline_gam": 0.3131,
+          "m2_lightgbm": 0.2674,
+          "m3_multimodal_mlp": 0.2747
+        },
+        "decision_global": true,
+        "global_threshold": 0.205,
+        "creator_tier": "Unlinked_Followers",
+        "decision_fairness_mitigated": true,
+        "tier_mitigated_threshold": 0.2025,
+        "tier_reliability_warning": "Validated High-Precision Agency Zone (Nano/Micro ROC-AUC 0.721-0.742).",
+        "top_local_treeshap_drivers": [
+          {
+            "feature": "fmt_x_goal_x_overlay",
+            "shap_log_odds": 0.1643,
+            "direction": "positive"
+          },
+          {
+            "feature": "fmt_x_cat",
+            "shap_log_odds": -0.151,
+            "direction": "negative"
+          },
+          {
+            "feature": "seq_post_idx",
+            "shap_log_odds": -0.1096,
+            "direction": "negative"
+          },
+          {
+            "feature": "language_grp",
+            "shap_log_odds": 0.1016,
+            "direction": "positive"
+          },
+          {
+            "feature": "format_run_length",
+            "shap_log_odds": 0.0981,
+            "direction": "positive"
+          },
+          {
+            "feature": "log_post_age_days",
+            "shap_log_odds": 0.0958,
+            "direction": "positive"
+          },
+          {
+            "feature": "log_prior_posts_90d",
+            "shap_log_odds": -0.0834,
+            "direction": "negative"
+          },
+          {
+            "feature": "month_cos",
+            "shap_log_odds": 0.0737,
+            "direction": "positive"
+          }
+        ],
+        "counterfactual_recommendations": [
+          {
+            "action": "Reframe Goal to Conversational_Hook",
+            "new_probability": 0.331,
+            "delta_probability": 0.0657,
+            "flips_to_viral": false
+          },
+          {
+            "action": "Reframe Goal to Promotional_Conversion",
+            "new_probability": 0.3288,
+            "delta_probability": 0.0635,
+            "flips_to_viral": false
+          },
+          {
+            "action": "Joint Aesthetic Rescue: Remove Overlay + Conversational Hook + Comment CTA",
+            "new_probability": 0.301,
+            "delta_probability": 0.0358,
+            "flips_to_viral": false
+          },
+          {
+            "action": "Joint Playbook: Carousel + Info Guide + Text Hook + Comment CTA",
+            "new_probability": 0.2939,
+            "delta_probability": 0.0287,
+            "flips_to_viral": false
+          }
+        ]
+      },
+      "lime_surrogate": {
+        "base_prob": 0.2652,
+        "local_r2_fidelity": 0.5602,
+        "n_perturbations": 600,
+        "lime_weights": [
+          {
+            "feature": "utility_or_promo_goal",
+            "lime_weight": 0.03268,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "caption_comment_cta_hook",
+            "lime_weight": 0.01229,
+            "instance_value": 0.0
+          },
+          {
+            "feature": "has_text_overlay",
+            "lime_weight": 0.01122,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "is_professional_polish",
+            "lime_weight": 0.00491,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "quality_score",
+            "lime_weight": -0.00394,
+            "instance_value": 7.0
+          },
+          {
+            "feature": "format_switched",
+            "lime_weight": -0.00221,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "format_is_carousel",
+            "lime_weight": 0.00155,
+            "instance_value": 0.0
+          },
+          {
+            "feature": "prior_posts_30d",
+            "lime_weight": 0.00116,
+            "instance_value": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "case_label": "Case C \u2014 Borderline Negative (Aesthetic Reel Clutter)",
+      "input_summary": {
+        "code": "DS2PLHyj69q",
+        "media_type_label": "Video/Reel",
+        "caption": "core memory unlocked fun fact suzhou has had canals for centuries, and before cars, people literally used boats like roads. life happened on the water, visiting family, going to work, bringing things home. the boats move slowly on purpose because they pass right by people\u2019s homes, so everything feels quiet and gentle if you\u2019re in china and have the chance to try this, i really recommend it!! tiger hill, suzhou #chinatravel #chinalife #chinaculture #travelsuzhou",
+        "hashtags": [
+          "chinatravel#chinalife#chinaculture#travelsuzhou"
+        ],
+        "image_description": "A serene autumn scene in Suzhou with golden ginkgo leaves framing a traditional boat ride on a calm canal.",
+        "has_text_overlay": true,
+        "is_professional": true,
+        "quality_score": 8.0,
+        "mood": "serene",
+        "sentimental_goal": "Aesthetic_Aspirational",
+        "image_category": "landscape",
+        "language": "en",
+        "creator_tier": "Micro (10K-100K)",
+        "post_age_days": 43.44,
+        "posted_year": 2025,
+        "posted_month": 12,
+        "posted_dayofweek": 0,
+        "posted_hour_utc": 20,
+        "actual_is_viral_top20": 0,
+        "actual_engagement_lift": -0.589,
+        "oof_ens_prob": 0.1936
+      },
+      "treeshap_and_counterfactual": {
+        "model_version": "v1.0.0",
+        "viral_probability": 0.2254,
+        "predicted_engagement_lift": 0.3653,
+        "component_probabilities": {
+          "m1_spline_gam": 0.2332,
+          "m2_lightgbm": 0.2324,
+          "m3_multimodal_mlp": 0.2703
+        },
+        "decision_global": true,
+        "global_threshold": 0.205,
+        "creator_tier": "Micro (10K-100K)",
+        "decision_fairness_mitigated": true,
+        "tier_mitigated_threshold": 0.2075,
+        "tier_reliability_warning": "Validated High-Precision Agency Zone (Nano/Micro ROC-AUC 0.721-0.742).",
+        "top_local_treeshap_drivers": [
+          {
+            "feature": "fmt_x_goal_x_overlay",
+            "shap_log_odds": -0.3464,
+            "direction": "negative"
+          },
+          {
+            "feature": "svd_tag_09",
+            "shap_log_odds": 0.1393,
+            "direction": "positive"
+          },
+          {
+            "feature": "hour_cos",
+            "shap_log_odds": -0.0835,
+            "direction": "negative"
+          },
+          {
+            "feature": "svd_cap_09",
+            "shap_log_odds": 0.075,
+            "direction": "positive"
+          },
+          {
+            "feature": "seq_post_idx",
+            "shap_log_odds": -0.074,
+            "direction": "negative"
+          },
+          {
+            "feature": "log_post_age_days",
+            "shap_log_odds": 0.0698,
+            "direction": "positive"
+          },
+          {
+            "feature": "month_cos",
+            "shap_log_odds": 0.0676,
+            "direction": "positive"
+          },
+          {
+            "feature": "svd_tag_00",
+            "shap_log_odds": 0.067,
+            "direction": "positive"
+          }
+        ],
+        "counterfactual_recommendations": [
+          {
+            "action": "Reframe Goal to Conversational_Hook",
+            "new_probability": 0.436,
+            "delta_probability": 0.2106,
+            "flips_to_viral": false
+          },
+          {
+            "action": "Reframe Goal to Promotional_Conversion",
+            "new_probability": 0.4188,
+            "delta_probability": 0.1934,
+            "flips_to_viral": false
+          },
+          {
+            "action": "Reframe Goal to Informational_Guide",
+            "new_probability": 0.4087,
+            "delta_probability": 0.1833,
+            "flips_to_viral": false
+          },
+          {
+            "action": "Joint Aesthetic Rescue: Remove Overlay + Conversational Hook + Comment CTA",
+            "new_probability": 0.3718,
+            "delta_probability": 0.1464,
+            "flips_to_viral": false
+          }
+        ]
+      },
+      "lime_surrogate": {
+        "base_prob": 0.2254,
+        "local_r2_fidelity": 0.5906,
+        "n_perturbations": 600,
+        "lime_weights": [
+          {
+            "feature": "utility_or_promo_goal",
+            "lime_weight": 0.04428,
+            "instance_value": 0.0
+          },
+          {
+            "feature": "quality_score",
+            "lime_weight": -0.00726,
+            "instance_value": 8.0
+          },
+          {
+            "feature": "format_is_carousel",
+            "lime_weight": 0.00472,
+            "instance_value": 0.0
+          },
+          {
+            "feature": "caption_comment_cta_hook",
+            "lime_weight": 0.00392,
+            "instance_value": 0.0
+          },
+          {
+            "feature": "has_text_overlay",
+            "lime_weight": -0.0028,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "format_switched",
+            "lime_weight": -0.0024,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "is_professional_polish",
+            "lime_weight": 0.00213,
+            "instance_value": 1.0
+          },
+          {
+            "feature": "prior_posts_30d",
+            "lime_weight": 0.00131,
+            "instance_value": 4.0
+          }
+        ]
+      }
+    }
+  ],
+  "sensitivity_noise_stress_test": [
+    {
+      "scenario": "0_Baseline_Unperturbed_OOF_Fold0",
+      "roc_auc": 0.6962,
+      "delta_auc": 0.0,
+      "pr_auc": 0.3892,
+      "rank_corr_vs_clean": 1.0
+    },
+    {
+      "scenario": "1_Mild_VLM_Noise (sigma=0.10, 5% flip)",
+      "roc_auc": 0.6919,
+      "delta_auc": -0.0043,
+      "pr_auc": 0.3866,
+      "rank_corr_vs_clean": 0.9957
+    },
+    {
+      "scenario": "2_Moderate_Noise (sigma=0.25, 15% flip)",
+      "roc_auc": 0.6948,
+      "delta_auc": -0.0014,
+      "pr_auc": 0.3883,
+      "rank_corr_vs_clean": 0.9855
+    },
+    {
+      "scenario": "3_Severe_Corruption (sigma=0.50, 30% flip)",
+      "roc_auc": 0.7003,
+      "delta_auc": 0.0041,
+      "pr_auc": 0.3864,
+      "rank_corr_vs_clean": 0.9683
+    }
+  ]
+}

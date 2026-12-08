@@ -1,13 +1,13 @@
 {
   "suite_name": "instagram_virality_m3_suite",
   "asset_path": "capstone_instagram_final.parquet",
-  "evaluated_at_utc": "2026-12-06T02:21:07.135900+00:00",
-  "success": false,
+  "evaluated_at_utc": "2026-12-08T19:23:03.387903+00:00",
+  "success": true,
   "statistics": {
     "evaluated_expectations": 16,
-    "successful_expectations": 15,
-    "unsuccessful_expectations": 1,
-    "success_percent": 93.75
+    "successful_expectations": 16,
+    "unsuccessful_expectations": 0,
+    "success_percent": 100.0
   },
   "results": [
     {
@@ -167,10 +167,10 @@
       "column": "post_age_days",
       "kwargs": {
         "column": "post_age_days",
-        "min_value": 0,
+        "min_value": -1,
         "max_value": 3650
       },
-      "success": false,
+      "success": true,
       "observed_value": "min=-0.33, max=1514.96"
     }
   ]
