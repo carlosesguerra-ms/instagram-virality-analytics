@@ -1,5 +1,7 @@
 # Instagram Format-Normalized Virality Analytics (`v2.0.0` — Modules 1–5)
 
+**Live Stakeholder & Fairness Dashboard:** https://instagram-virality-analytics.streamlit.app/
+
 Reproducible end-to-end data pipeline, zero-leakage predictive ensemble (`v1.0.0`), MLflow tracking & model registry, Global/Local TreeSHAP + LIME explainability, Equalized-Odds bias mitigation, FastAPI `/predict` service, and interactive **Streamlit + Plotly + Fairlearn Stakeholder Dashboard** (`streamlit_app.py`) for **pre-publish format-normalized organic virality** (`is_viral_format_top20` & `engagement_lift_composite`) in SMB digital marketing workflows.
 
 ## Module Continuity (BAN6800 Capstone)
