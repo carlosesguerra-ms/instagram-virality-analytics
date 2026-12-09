@@ -1,0 +1,195 @@
+{
+  "mode": "FastAPI TestClient (In-Process)",
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "model_name": "instagram-virality-champion",
+    "model_version": "v1.0.0",
+    "leakage_firewall": "strict_prepublish_extra_forbid"
+  },
+  "model_info": {
+    "model_name": "instagram-virality-champion",
+    "model_version": "v1.0.0",
+    "cv_protocol": "5-Fold GroupKFold (0 Author Overlap) + 2026 Forward Holdout",
+    "roc_auc_5fold": 0.6885,
+    "pr_auc_5fold": 0.3722,
+    "global_threshold": 0.205,
+    "tier_mitigated_thresholds": {
+      "Nano (<10K)": 0.235,
+      "Micro (10K-100K)": 0.2075,
+      "Macro (100K-1M)": 0.175,
+      "Mega (1M+)": 0.18,
+      "Unlinked_Followers": 0.2025
+    },
+    "intended_use": "Pre-publish advisory creative ranking for Nano/Micro accounts; advisory-only warnings on Macro/Mega."
+  },
+  "case_a_prediction": {
+    "model_version": "v1.0.0",
+    "viral_probability": 0.199,
+    "predicted_engagement_lift": -0.0937,
+    "component_probabilities": {
+      "m1_spline_gam": 0.2709,
+      "m2_lightgbm": 0.2706,
+      "m3_multimodal_mlp": 0.3091
+    },
+    "decision_global": false,
+    "global_threshold": 0.205,
+    "creator_tier": "Nano (<10K)",
+    "decision_fairness_mitigated": false,
+    "tier_mitigated_threshold": 0.235,
+    "tier_reliability_warning": "Validated High-Precision Agency Zone (Nano/Micro ROC-AUC 0.721-0.742).",
+    "top_local_treeshap_drivers": [
+      {
+        "feature": "fmt_x_goal_x_overlay",
+        "shap_log_odds": 0.1708,
+        "direction": "positive"
+      },
+      {
+        "feature": "fmt_x_cat",
+        "shap_log_odds": 0.16,
+        "direction": "positive"
+      },
+      {
+        "feature": "seq_post_idx",
+        "shap_log_odds": -0.1117,
+        "direction": "negative"
+      },
+      {
+        "feature": "format_run_length",
+        "shap_log_odds": 0.1088,
+        "direction": "positive"
+      },
+      {
+        "feature": "log_prior_posts_90d",
+        "shap_log_odds": -0.0785,
+        "direction": "negative"
+      },
+      {
+        "feature": "te_reg_language_grp",
+        "shap_log_odds": 0.0668,
+        "direction": "positive"
+      },
+      {
+        "feature": "goal_x_overlay",
+        "shap_log_odds": 0.0613,
+        "direction": "positive"
+      },
+      {
+        "feature": "log_seq_post_idx",
+        "shap_log_odds": -0.056,
+        "direction": "negative"
+      }
+    ],
+    "counterfactual_recommendations": [
+      {
+        "action": "Reframe Goal to Promotional_Conversion",
+        "new_probability": 0.2751,
+        "delta_probability": 0.0761,
+        "flips_to_viral": true
+      },
+      {
+        "action": "Reframe Goal to Conversational_Hook",
+        "new_probability": 0.2287,
+        "delta_probability": 0.0297,
+        "flips_to_viral": false
+      },
+      {
+        "action": "Add Explicit Comment Invitation Question",
+        "new_probability": 0.2266,
+        "delta_probability": 0.0276,
+        "flips_to_viral": false
+      },
+      {
+        "action": "Joint Playbook: Carousel + Info Guide + Text Hook + Comment CTA",
+        "new_probability": 0.2144,
+        "delta_probability": 0.0154,
+        "flips_to_viral": false
+      }
+    ]
+  },
+  "case_c_prediction": {
+    "model_version": "v1.0.0",
+    "viral_probability": 0.1944,
+    "predicted_engagement_lift": 0.2985,
+    "component_probabilities": {
+      "m1_spline_gam": 0.2338,
+      "m2_lightgbm": 0.197,
+      "m3_multimodal_mlp": 0.2513
+    },
+    "decision_global": false,
+    "global_threshold": 0.205,
+    "creator_tier": "Micro (10K-100K)",
+    "decision_fairness_mitigated": false,
+    "tier_mitigated_threshold": 0.2075,
+    "tier_reliability_warning": "Validated High-Precision Agency Zone (Nano/Micro ROC-AUC 0.721-0.742).",
+    "top_local_treeshap_drivers": [
+      {
+        "feature": "fmt_x_goal_x_overlay",
+        "shap_log_odds": -0.3408,
+        "direction": "negative"
+      },
+      {
+        "feature": "svd_tag_09",
+        "shap_log_odds": 0.1332,
+        "direction": "positive"
+      },
+      {
+        "feature": "hour_cos",
+        "shap_log_odds": -0.0855,
+        "direction": "negative"
+      },
+      {
+        "feature": "seq_post_idx",
+        "shap_log_odds": -0.0747,
+        "direction": "negative"
+      },
+      {
+        "feature": "month_cos",
+        "shap_log_odds": 0.069,
+        "direction": "positive"
+      },
+      {
+        "feature": "log_post_age_days",
+        "shap_log_odds": 0.0658,
+        "direction": "positive"
+      },
+      {
+        "feature": "svd_tag_00",
+        "shap_log_odds": 0.0654,
+        "direction": "positive"
+      },
+      {
+        "feature": "svd_tag_08",
+        "shap_log_odds": 0.0632,
+        "direction": "positive"
+      }
+    ],
+    "counterfactual_recommendations": [
+      {
+        "action": "Reframe Goal to Conversational_Hook",
+        "new_probability": 0.3767,
+        "delta_probability": 0.1823,
+        "flips_to_viral": true
+      },
+      {
+        "action": "Joint Aesthetic Rescue: Remove Overlay + Conversational Hook + Comment CTA",
+        "new_probability": 0.3614,
+        "delta_probability": 0.1671,
+        "flips_to_viral": true
+      },
+      {
+        "action": "Reframe Goal to Promotional_Conversion",
+        "new_probability": 0.3515,
+        "delta_probability": 0.1571,
+        "flips_to_viral": true
+      },
+      {
+        "action": "Reframe Goal to Informational_Guide",
+        "new_probability": 0.3415,
+        "delta_probability": 0.1471,
+        "flips_to_viral": true
+      }
+    ]
+  },
+  "leakage_rejection_status": 422
+}
