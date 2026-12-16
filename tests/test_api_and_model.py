@@ -94,6 +94,34 @@ class TestModule4ModelAndAPI(unittest.TestCase):
         base_auc = data["sensitivity_noise_stress_test"][0]["roc_auc"]
         self.assertLess(base_auc, 0.76, "Baseline stress-test AUC must reflect strict out-of-fold evaluation, not in-sample fit.")
 
+    def test_spline_fallback_matches_native_m1_pre(self):
+        import joblib
+        import numpy as np
+        import pandas as pd
+
+        model_file = REPO_ROOT / "models" / "virality_champion_v1.joblib"
+        if not model_file.exists():
+            self.skipTest("Serialized model not yet generated.")
+        bundle = joblib.load(model_file)
+        df, ts = build_single_request_features({
+            "media_type_label": "Carousel",
+            "caption": "Top 5 places to see in autumn with commentary",
+            "hashtags": ["travel", "autumn"],
+            "image_description": "Scenic travel guide cover with text overlay",
+            "has_text_overlay": True,
+            "is_professional": True,
+            "quality_score": 8.0,
+            "sentimental_goal": "Informational_Guide",
+        })
+        mm = bundle.mm_extractor.transform(ts, include_novelty=True)
+        X_full = pd.concat([df.reset_index(drop=True), mm.reset_index(drop=True)], axis=1)
+        z_native = bundle.m1["pre"].transform(X_full)
+        if hasattr(z_native, "toarray"):
+            z_native = z_native.toarray()
+        z_fallback = bundle._safe_transform_m1_fallback(X_full)
+        self.assertEqual(z_native.shape, z_fallback.shape)
+        self.assertLess(float(np.max(np.abs(z_native - z_fallback))), 1e-12)
+
 
 if __name__ == "__main__":
     unittest.main()

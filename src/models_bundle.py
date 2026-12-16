@@ -405,6 +405,41 @@ class ViralityChampionBundle:
             L[c] = pd.Categorical(L[c], categories=cats)
         return L[self.m2["feature_names"]]
 
+    def _safe_transform_m1_fallback(self, X_full: pd.DataFrame) -> np.ndarray:
+        """Version-independent ColumnTransformer fallback immune to sklearn SplineTransformer pickle drift."""
+        pre1 = self.m1["pre"]
+        parts = []
+        for name, _tr, cols in pre1.transformers_:
+            if name == "remainder":
+                continue
+            tr_fit = pre1.named_transformers_[name]
+            if name == "spline":
+                scaler = tr_fit.named_steps["scaler"]
+                spl = tr_fit.named_steps["spl"]
+                Xs = scaler.transform(X_full[cols])
+                blocks = []
+                for i, bs in enumerate(spl.bsplines_):
+                    xmin, xmax = bs.t[bs.k], bs.t[-bs.k - 1]
+                    xc = np.clip(Xs[:, i], xmin, xmax)
+                    val = bs(xc)
+                    if not spl.include_bias:
+                        val = val[:, :-1]
+                    blocks.append(val)
+                parts.append(np.hstack(blocks))
+            else:
+                z = tr_fit.transform(X_full[cols])
+                if hasattr(z, "toarray"):
+                    z = z.toarray()
+                parts.append(np.asarray(z))
+        return np.hstack(parts)
+
+    def _transform_m1(self, X_full: pd.DataFrame) -> np.ndarray:
+        try:
+            z = self.m1["pre"].transform(X_full)
+            return z.toarray() if hasattr(z, "toarray") else np.asarray(z)
+        except AttributeError:
+            return self._safe_transform_m1_fallback(X_full)
+
     def predict_batch(
         self,
         base_df: pd.DataFrame,
@@ -423,7 +458,7 @@ class ViralityChampionBundle:
         )
         X_full = pd.concat([base_df.reset_index(drop=True), mm.reset_index(drop=True)], axis=1)
 
-        Z1 = self.m1["pre"].transform(X_full)
+        Z1 = self._transform_m1(X_full)
         p1 = self.m1["clf"].predict_proba(Z1)[:, 1]
         r1 = self.m1["reg"].predict(Z1)
 
