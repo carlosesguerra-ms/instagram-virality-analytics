@@ -1,0 +1,51 @@
+{
+  "title": "BAN6800 Instagram Virality — Production Drift, Fairness & API Monitoring",
+  "uid": "ban6800-virality-ops",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "2026 Current Window ROC-AUC",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "virality_monitoring_current_roc_auc", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "2026 Equal-Opportunity TPR DI (>=0.80)",
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "targets": [{ "expr": "virality_monitoring_current_tpr_di", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Prediction Score PSI (<0.25 Limit)",
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "virality_monitoring_prediction_psi", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "HTTP 422 Leakage Blocks",
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 0 },
+      "targets": [{ "expr": "virality_leakage_blocks_total", "refId": "A" }]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "API Inference Requests by Creator Tier",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "targets": [{ "expr": "virality_predict_by_tier_total", "refId": "A" }]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Cumulative Inference Latency (ms)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "targets": [{ "expr": "virality_predict_latency_ms_sum", "refId": "A" }]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "checked_at_utc": "2026-12-16T21:32:26.711322+00:00",
+  "mode": "DRY_RUN",
+  "champion_model": "instagram-virality-champion (v1.0.0)",
+  "trigger_evaluation": {
+    "triggered": true,
+    "trigger_count": 3,
+    "reasons": [
+      "Prediction PSI=0.4980 >= 0.25",
+      "Max covariate PSI=1.2230 >= 0.25",
+      "2026 TPR DI=0.5984 < 0.8 (Equalized-Odds drift)"
+    ],
+    "observed": {
+      "prediction_psi": 0.498,
+      "max_non_recency_feature_psi": 1.223,
+      "current_window_roc_auc": 0.7221,
+      "current_window_ece": 0.0121,
+      "current_window_tpr_di": 0.5984
+    }
+  },
+  "rolling_threshold_recalibration_shadow": {
+    "evaluated": true,
+    "protocol": "5-Fold GroupKFold (0 Creator Overlap) on 2026 Window (Small-Cell Large >=100K Pool)",
+    "window_n": 2727,
+    "target_tpr": 0.62,
+    "recalibrated_tier_thresholds": {
+      "Nano (<10K)": 0.17,
+      "Micro (10K-100K)": 0.185,
+      "Large (>=100K)": 0.155,
+      "Unlinked_Followers": 0.18
+    },
+    "oof_tier_tprs": {
+      "Nano (<10K)": 0.5748,
+      "Micro (10K-100K)": 0.6585,
+      "Large (>=100K)": 0.5556
+    },
+    "shadow_oof_tpr_di": 0.8437,
+    "shadow_oof_fnr_gap_pp": 10.29,
+    "passes_four_fifths": true
+  },
+  "promotion_gate_policy": {
+    "require_gx_pass_pct": 100.0,
+    "min_roc_auc_gate": 0.6835,
+    "min_equal_opp_tpr_di": 0.8,
+    "require_zero_leakage_firewall": true
+  },
+  "recommended_action": "Apply rolling Equalized-Odds threshold recalibration (adjusting Nano/Micro cutoffs for lower 2026 score base-rate) and schedule MLflow challenger retrain on expanded 2026 Q2-Q4 corpus.",
+  "status": "SHADOW_RECALIBRATION_VALIDATED"
+}

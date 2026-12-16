@@ -107,7 +107,7 @@ def render_data_docs_html(summary: Dict[str, Any], out_html: Path) -> None:
     out_html.write_text(html, encoding="utf-8")
 
 
-def run_validation_suite(parquet_path: Path = None) -> Dict[str, Any]:
+def run_validation_suite(parquet_path: Path = None, write_reports: bool = True) -> Dict[str, Any]:
     suite_file = REPO_ROOT / "gx" / "expectations" / "instagram_virality_m3_suite.json"
     suite = json.loads(suite_file.read_text(encoding="utf-8"))
 
@@ -133,23 +133,24 @@ def run_validation_suite(parquet_path: Path = None) -> Dict[str, Any]:
         "results": results,
     }
 
-    reports_dir = REPO_ROOT / "reports"
-    reports_dir.mkdir(parents=True, exist_ok=True)
-    out_json = reports_dir / "gx_validation_results.json"
-    out_html = reports_dir / "gx_data_docs.html"
-    out_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    render_data_docs_html(summary, out_html)
+    if write_reports:
+        reports_dir = REPO_ROOT / "reports"
+        reports_dir.mkdir(parents=True, exist_ok=True)
+        out_json = reports_dir / "gx_validation_results.json"
+        out_html = reports_dir / "gx_data_docs.html"
+        out_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        render_data_docs_html(summary, out_html)
 
-    PrivacyAuditLogger().log_event(
-        stage="stage5_great_expectations",
-        action="validate_data_contract",
-        input_rows=len(df),
-        output_rows=len(df),
-        source_path=target,
-        target_path=out_json,
-        status="SUCCESS" if summary["success"] else "FAILED",
-        details=summary["statistics"],
-    )
+        PrivacyAuditLogger().log_event(
+            stage="stage5_great_expectations",
+            action="validate_data_contract",
+            input_rows=len(df),
+            output_rows=len(df),
+            source_path=target,
+            target_path=out_json,
+            status="SUCCESS" if summary["success"] else "FAILED",
+            details=summary["statistics"],
+        )
     return summary
 
 

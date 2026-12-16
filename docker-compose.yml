@@ -1,0 +1,76 @@
+# Multi-Container MLOps Stack (BAN6800 Final Project — v3.0.0)
+# Orchestrates: Pipeline/Monitoring Verification + FastAPI Serving (/predict & /metrics)
+# + Streamlit XAI & Governance UI + Prometheus + Grafana.
+
+services:
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: virality-pipeline
+    environment:
+      - CAPSTONE_DATA_DIR=/app/data
+      - PIPELINE_ACTOR_ROLE=docker_compose_pipeline
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    command: ["sh", "-c", "python -m unittest discover -s tests -v && python src/monitoring.py --verify && python src/retrain_pipeline.py --dry-run"]
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: virality-api
+    ports:
+      - "8000:8000"
+    environment:
+      - VIRALITY_MODEL_PATH=/app/models/virality_champion_v1.joblib
+      - EXPLANATION_STORE_PATH=/app/logs/explanation_store.jsonl
+    volumes:
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: virality-dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: virality-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.2.2
+    container_name: virality-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=capstone-readonly
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped

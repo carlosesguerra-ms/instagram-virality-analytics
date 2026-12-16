@@ -1,8 +1,10 @@
 """Module 4 Unit & FastAPI Serving Integration Tests (unittest & pytest compatible)."""
+import os
 import sys
 import unittest
 from pathlib import Path
 
+os.environ.setdefault("DISABLE_EXPLANATION_LOG", "1")
 from fastapi.testclient import TestClient
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

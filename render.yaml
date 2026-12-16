@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: instagram-virality-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: VIRALITY_MODEL_PATH
+        value: /app/models/virality_champion_v1.joblib
+      - key: EXPLANATION_STORE_PATH
+        value: /app/logs/explanation_store.jsonl

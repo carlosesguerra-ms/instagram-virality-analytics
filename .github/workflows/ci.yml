@@ -1,0 +1,53 @@
+name: BAN6800 MLOps CI/CD Pipeline
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main", "develop"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Runtime & Test Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Unit, Leakage Firewall, API & Governance Test Suite
+        env:
+          DISABLE_EXPLANATION_LOG: "1"
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Run FastAPI In-Process Serving & Anti-Leakage Smoke Demo
+        env:
+          DISABLE_EXPLANATION_LOG: "1"
+        run: |
+          python scripts/api_demo.py --inprocess
+
+      - name: Verify Production Monitoring & Retraining Trigger Pipeline
+        run: |
+          python src/monitoring.py --verify
+          python src/retrain_pipeline.py --dry-run
+
+      - name: Validate Docker Compose & Dockerfiles
+        run: |
+          docker compose config --quiet
+          test -f Dockerfile
+          test -f Dockerfile.api
+          test -f Dockerfile.dashboard

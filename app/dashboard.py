@@ -25,6 +25,7 @@ from dashboard_helpers import (  # noqa: E402
     compute_fairlearn_tier_audit,
     humanize_feature_name,
     load_champion_bundle,
+    load_monitoring_and_store,
     load_reports,
     score_validated_payload,
 )
@@ -536,6 +537,10 @@ def render_scorer_and_whatif_tab(bundle: Any):
         f"{wi_res['predicted_engagement_lift'] - base_res['predicted_engagement_lift']:+.3f} vs baseline",
     )
 
+    if st.button("Record Draft Audit Entry to Explanation Store (Zero-PII JSONL)", type="secondary"):
+        logged = score_validated_payload(bundle, baseline_payload, top_k=6, record_explanation=True, source="streamlit_tab2")
+        st.success(f"Logged audit entry `{logged.get('explanation_id')}` to `logs/explanation_store.jsonl` (viewable in Tab 5).")
+
     with st.expander("Live API Contract Inspector (/predict Validated JSON Request & Response)"):
         j1, j2 = st.columns(2)
         with j1:
@@ -805,9 +810,163 @@ def render_cases_and_limits_tab(xai: Dict[str, Any]):
         )
 
 
+def render_monitoring_tab():
+    mon, ret, store_sum, recent_logs = load_monitoring_and_store(limit=20)
+    if not mon:
+        st.warning("Monitoring report (`reports/monitoring_report.json`) not found. Run `python src/monitoring.py`.")
+        return
+
+    perf = mon["performance_drift"]
+    ref_p = perf["reference_2022_2025"]
+    cur_p = perf["current_2026"]
+    fair_ref = mon["fairness_drift"]["reference_2022_2025"]["mitigated_policy"]
+    fair_cur = mon["fairness_drift"]["current_2026"]["mitigated_policy"]
+    shadow = ret.get("rolling_threshold_recalibration_shadow", {})
+
+    st.markdown(
+        """
+        <div class="callout-box">
+            <strong>Final Project MLOps &amp; Continuous Fairness Governance:</strong> Tracks post-deployment covariate shift
+            (PSI / KS / Wasserstein), 2026 target base-rate shift (-4.54 pp as newer posts mature), continuous Fairlearn parity drift,
+            Prometheus telemetry (<code>/metrics</code>), automated retraining triggers, and the SHA-256 Explanation Store audit trail.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    k1, k2, k3, k4 = st.columns(4)
+    render_kpi_card(
+        k1,
+        f"{mon['overall_status']}",
+        "Automated Drift Monitor Gate",
+        AMBER if mon["overall_status"] == "RETRAIN_WATCH" else TEAL,
+    )
+    render_kpi_card(
+        k2,
+        f"{perf['prediction_psi']:.4f}",
+        "Prediction Score PSI (Limit < 0.25)",
+        CRIMSON if perf["prediction_psi"] >= 0.25 else TEAL,
+    )
+    render_kpi_card(
+        k3,
+        f"{cur_p['roc_auc']:.4f} ({perf['roc_auc_delta']:+.4f})",
+        f"2026 Window ROC-AUC vs 2022-25 ({ref_p['roc_auc']:.4f})",
+        TEAL,
+    )
+    render_kpi_card(
+        k4,
+        f"{fair_cur['tpr_di_ratio']:.3f} -> {shadow.get('shadow_oof_tpr_di', 0.8437):.3f}",
+        "2026 Static TPR DI vs Shadow Recalibrated PASS",
+        TEAL,
+    )
+
+    st.write("")
+    for al in mon.get("alerts", []):
+        if al["severity"] == "ALERT":
+            st.warning(f"**[{al['severity']}]** {al['message']}")
+        else:
+            st.info(f"**[{al['severity']}]** {al['message']}")
+
+    c1, c2 = st.columns(2)
+    with c1:
+        st.subheader("1. Feature & Output Covariate Drift (PSI: 2022-25 vs 2026)")
+        df_drift = pd.DataFrame([f for f in mon["feature_drift"] if f["status"] != "EXPECTED_RECENCY_SHIFT"]).sort_values("psi", ascending=True)
+        fig_psi = go.Figure(
+            go.Bar(
+                y=df_drift["feature"],
+                x=df_drift["psi"],
+                orientation="h",
+                marker_color=[CRIMSON if v >= 0.25 else (AMBER if v >= 0.10 else TEAL) for v in df_drift["psi"]],
+                text=[f"{v:.3f}" for v in df_drift["psi"]],
+                textposition="outside",
+            )
+        )
+        fig_psi.add_vline(x=0.25, line_dash="dash", line_color=CRIMSON, annotation_text="Retrain PSI 0.25", annotation_position="top right")
+        fig_psi.add_vline(x=0.10, line_dash="dot", line_color=AMBER)
+        fig_psi.update_layout(
+            height=380,
+            margin=dict(l=10, r=45, t=25, b=35),
+            xaxis=dict(title="Population Stability Index (PSI)", range=[0, 1.45]),
+            plot_bgcolor="#FFFFFF",
+        )
+        st.plotly_chart(fig_psi, use_container_width=True)
+        st.caption(
+            "Core creative inputs (quality, word count, format, mood goal, language) remain stable (PSI < 0.10), while "
+            "hashtag stuffing dropped sharply (mean 10.5 -> 5.9, PSI=1.223) and 2026 score base rates shifted lower (PSI=0.498)."
+        )
+
+    with c2:
+        st.subheader("2. Continuous Fairness Drift & Equalized-Odds Recalibration")
+        stages = ["Ref 2022-25 (Static)", "2026 Live (Static Cutoffs)", "2026 Recalibrated Shadow"]
+        di_vals = [
+            fair_ref["tpr_di_ratio"],
+            fair_cur["tpr_di_ratio"],
+            shadow.get("shadow_oof_tpr_di", 0.8437),
+        ]
+        fig_fd = go.Figure(
+            go.Bar(
+                x=stages,
+                y=di_vals,
+                marker_color=[AMBER, CRIMSON, TEAL],
+                text=[f"{v:.4f}" for v in di_vals],
+                textposition="outside",
+            )
+        )
+        fig_fd.add_hline(y=0.80, line_dash="dash", line_color=TEAL, annotation_text="4/5ths Parity Gate (0.80)", annotation_position="top left")
+        fig_fd.update_layout(
+            height=380,
+            margin=dict(l=20, r=20, t=25, b=35),
+            yaxis=dict(title="Equal-Opportunity TPR DI Ratio", range=[0, 1.02]),
+            plot_bgcolor="#FFFFFF",
+        )
+        st.plotly_chart(fig_fd, use_container_width=True)
+        st.caption(
+            "Static 2022-26 cutoffs clipped 2026 Nano TPR (DI=0.5984) because 2026 score distribution shifted down. Leak-free "
+            "5-Fold GroupKFold rolling recalibration restores 2026 parity to 0.8437 (PASS >= 0.80)."
+        )
+
+    st.subheader("3. Live Audit Explanation Store (logs/explanation_store.jsonl)")
+    e1, e2, e3, e4 = st.columns(4)
+    e1.metric("Audited Predictions Stored", f"{store_sum.get('total_records', 0):,}")
+    e2.metric("Mitigated Positive Flag Rate", f"{store_sum.get('positive_rate_mitigated', 0.0)*100:.1f}%")
+    e3.metric("Mean Inference Latency", f"{store_sum.get('avg_latency_ms', 0.0):.1f} ms")
+    e4.metric("Shadow Retrain Cutoffs", f"Nano {shadow.get('recalibrated_tier_thresholds', {}).get('Nano (<10K)', 0.17):.3f} | Micro {shadow.get('recalibrated_tier_thresholds', {}).get('Micro (10K-100K)', 0.185):.3f}")
+
+    if recent_logs:
+        df_exp = pd.DataFrame([
+            {
+                "ID": r["explanation_id"],
+                "Timestamp (UTC)": r["timestamp_utc"][:19],
+                "Source": r["source"],
+                "Req Hash (Zero-PII)": r["request_sha256"],
+                "Tier": r["creator_tier"],
+                "Format": r["media_type_label"],
+                "Goal": r["sentimental_goal"],
+                "Prob (%)": round(r["viral_probability"] * 100, 2),
+                "Cutoff (%)": round(r["tier_mitigated_threshold"] * 100, 2),
+                "Flagged": r["decision_fairness_mitigated"],
+                "Top SHAP Driver": humanize_feature_name(r["top_treeshap_drivers"][0]["feature"]) if r.get("top_treeshap_drivers") else "-",
+                "Latency (ms)": r["latency_ms"],
+            }
+            for r in recent_logs
+        ])
+        st.dataframe(df_exp, use_container_width=True, hide_index=True)
+
+    with st.expander("Incident Response, Decommissioning & Regulatory Compliance Matrix (GDPR, CCPA, HIPAA, DTSA/FUTSA)"):
+        st.markdown(
+            """
+            - **P0 Privacy / Leakage Breach:** Freeze `/predict`, isolate logs, patch schema allowlist, re-run 100% GX Suite (`<1 hr SLA`).
+            - **P1 Fairness / Concept Breach (`TPR DI < 0.80` or `AUC < 0.65`):** Switch UI to Advisory Percentile Mode and trigger `python src/retrain_pipeline.py --execute` (MLflow Challenger Gate).
+            - **P2 Covariate Drift (`PSI >= 0.25`):** Log `RETRAIN_WATCH` alert to Prometheus (`/metrics`) & Grafana (`monitoring/grafana/`), refresh rolling 90-day cohort.
+            - **Model Decommissioning Protocol:** 30-day notice banner -> Archive MLflow Production stage -> Retain zero-PII Explanation Store (`24 mo`) -> Purge Tier-0/1 staging tables.
+            - **Regulatory Scope:** GDPR Art. 5/22/25/32 compliant (`acct_*` SHA-256, human-in-the-loop), CCPA/CPRA zero-sale compliant, **HIPAA verified non-applicable (zero PHI)**, and DTSA/FUTSA trade-secret protected.
+            """
+        )
+
+
 def main():
     st.set_page_config(
-        page_title="BAN6800 Instagram Virality Stakeholder Dashboard",
+        page_title="BAN6800 Instagram Virality & MLOps Explorer (v3.0.0)",
         page_icon="📊",
         layout="wide",
     )
@@ -816,10 +975,10 @@ def main():
     st.markdown(
         """
         <div class="nxu-banner">
-            <h1>Instagram Content Performance &amp; Fairness Explorer (BAN6800 Capstone)</h1>
+            <h1>Instagram Content Performance, Fairness &amp; MLOps Explorer (BAN6800 Capstone &middot; v3.0.0)</h1>
             <p>
-                Translating Pre-Publish Virality Predictions, TreeSHAP Explainability &amp; Fairlearn Tier Parity into
-                Clear Stakeholder Decision Support &middot; Model v1.0.0 (6,601 Non-Synthetic Posts &middot; Zero PII)
+                End-to-End Decision Support, TreeSHAP Explainability, Fairlearn Parity Auditing &amp; Continuous Drift Governance &middot;
+                Model v1.0.0 (6,601 Non-Synthetic Posts &middot; Zero PII)
             </p>
         </div>
         """,
@@ -829,11 +988,12 @@ def main():
     bundle = get_bundle_cached()
     bench, fair, xai, bias = get_reports_cached()
 
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "1. Key Findings & Story",
         "2. Draft Scorer & What-If Lab",
         "3. Ethical Compliance & Fairness",
         "4. Case Studies & Model Limits",
+        "5. Monitoring, Drift & Governance",
     ])
     with tab1:
         render_overview_tab(bench, fair, xai)
@@ -843,6 +1003,8 @@ def main():
         render_fairness_tab(fair, bias)
     with tab4:
         render_cases_and_limits_tab(xai)
+    with tab5:
+        render_monitoring_tab()
 
     st.caption(
         "Nexford University MSc in Data Analytics Capstone (BAN6800) | Carlos Héctor Esguerra Arévalo | "

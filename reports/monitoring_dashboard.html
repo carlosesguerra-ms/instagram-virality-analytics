@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BAN6800 Production Drift & Fairness Monitoring Dashboard</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; margin: 24px; background: #F8FAFC; color: #1E293B; }
+  .hdr { background: #0B2545; color: #FFF; padding: 18px 24px; border-radius: 8px; margin-bottom: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .card { background: #FFF; border: 1px solid #CBD5E1; border-top: 4px solid #0B2545; border-radius: 6px; padding: 12px 16px; }
+  .card .val { font-size: 22px; font-weight: bold; color: #0B2545; margin: 4px 0; }
+  .pass { background: #DCFCE7; color: #166534; font-weight: bold; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+  .warn { background: #FEF3C7; color: #92400E; font-weight: bold; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+  .fail { background: #FEE2E2; color: #991B1B; font-weight: bold; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+  .alert-box { background: #F0F4F8; border-left: 4px solid #0F766E; padding: 12px 16px; border-radius: 4px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; background: #FFF; border: 1px solid #CBD5E1; margin-bottom: 20px; }
+  th { background: #0B2545; color: #FFF; text-align: left; padding: 8px 10px; font-size: 13px; }
+  td { border-bottom: 1px solid #E2E8F0; padding: 8px 10px; font-size: 13px; }
+  tr:nth-child(even) { background: #F8FAFC; }
+</style></head><body>
+<div class="hdr">
+  <h2 style="margin:0;">Production Drift, Calibration &amp; Fairness Monitoring Report (BAN6800 v3.0.0)</h2>
+  <p style="margin:4px 0 0 0; opacity:0.85;">Generated: 2026-12-16T21:29:16.489398+00:00 | Reference: 2022-2025 (n=3,874) vs. Current: 2026 (n=2,727)</p>
+</div>
+<div class="kpis">
+  <div class="card"><div>Overall Health Status</div><div class="val">RETRAIN_WATCH</div><div>Retrain Triggered: True</div></div>
+  <div class="card"><div>Prediction Score PSI</div><div class="val">0.4980</div><div>Threshold &lt; 0.10 Stable / &gt;= 0.25 Alert</div></div>
+  <div class="card"><div>2026 ROC-AUC vs Baseline</div><div class="val">0.7221</div><div>Ref 2022-2025: 0.6537 (Delta +0.0684)</div></div>
+  <div class="card"><div>2026 Equal-Opp TPR DI Ratio</div><div class="val">0.5984</div><div>Ref 2022-2025: 0.7909 (Target &gt;= 0.80)</div></div>
+</div>
+<div class="alert-box"><strong>Active Monitoring Signals &amp; Policy Triggers:</strong><ul style="margin:6px 0 0 18px;"><li><b>[ALERT]</b> 2026 mitigated Equal-Opportunity TPR DI (0.5984) drifted below 0.80 threshold; schedule Equalized-Odds cutoff recalibration.</li><li><b>[ALERT]</b> Covariate drift alert on 'ens_prob (Model Prediction Output)' (PSI=0.4980 >= 0.25).</li><li><b>[ALERT]</b> Covariate drift alert on 'hashtag_count' (PSI=1.2230 >= 0.25).</li></ul></div>
+<h3>Covariate &amp; Target Drift Breakdown (PSI / KS / TVD)</h3>
+<table><thead><tr><th>Feature / Signal</th><th>Type</th><th>PSI</th><th>Statistical Detail</th><th>Status</th></tr></thead>
+<tbody><tr><td><b>ens_prob (Model Prediction Output)</b></td><td>prediction</td><td>0.4980</td><td>KS=0.2885 (p=7.13e-118), Wasserstein=0.0485</td><td><span class='fail'>DRIFT_ALERT</span></td></tr><tr><td><b>quality_score</b></td><td>numeric</td><td>0.0065</td><td>Ref mean=6.92, Cur mean=6.92, KS=0.009, Wass=0.02</td><td><span class='pass'>STABLE</span></td></tr><tr><td><b>word_count</b></td><td>numeric</td><td>0.0230</td><td>Ref mean=59.69, Cur mean=55.36, KS=0.060, Wass=4.78</td><td><span class='pass'>STABLE</span></td></tr><tr><td><b>caption_char_len</b></td><td>numeric</td><td>0.0555</td><td>Ref mean=439.29, Cur mean=388.82, KS=0.083, Wass=52.77</td><td><span class='pass'>STABLE</span></td></tr><tr><td><b>hashtag_count</b></td><td>numeric</td><td>1.2230</td><td>Ref mean=10.52, Cur mean=5.87, KS=0.426, Wass=4.94</td><td><span class='fail'>DRIFT_ALERT</span></td></tr><tr><td><b>post_age_days</b></td><td>numeric</td><td>8.2801</td><td>Ref mean=475.13, Cur mean=13.82, KS=0.975, Wass=461.32</td><td><span class='warn'>EXPECTED_RECENCY_SHIFT</span></td></tr><tr><td><b>media_type_label</b></td><td>categorical</td><td>0.0653</td><td>TVD=0.0905 across 3 -> 3 categories</td><td><span class='pass'>STABLE</span></td></tr><tr><td><b>sentimental_goal</b></td><td>categorical</td><td>0.0395</td><td>TVD=0.0901 across 6 -> 6 categories</td><td><span class='pass'>STABLE</span></td></tr><tr><td><b>has_text_overlay_int</b></td><td>categorical</td><td>0.0931</td><td>TVD=0.1508 across 2 -> 2 categories</td><td><span class='pass'>STABLE</span></td></tr><tr><td><b>language</b></td><td>categorical</td><td>0.0150</td><td>TVD=0.0584 across 2 -> 2 categories</td><td><span class='pass'>STABLE</span></td></tr><tr><td><b>creator_tier</b></td><td>protected_subgroup</td><td>0.0954</td><td>TVD=0.1171 (mix shift toward Nano/Micro/Unlinked in 2026)</td><td><span class='pass'>STABLE</span></td></tr></tbody></table>
+</body></html>

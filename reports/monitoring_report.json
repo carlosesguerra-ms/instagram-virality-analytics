@@ -1,0 +1,394 @@
+{
+  "generated_at_utc": "2026-12-16T21:29:16.489398+00:00",
+  "model_name": "instagram-virality-champion",
+  "model_version": "v1.0.0",
+  "overall_status": "RETRAIN_WATCH",
+  "retrain_recommended": true,
+  "retraining_triggers": {
+    "max_prediction_psi_limit": 0.25,
+    "min_window_roc_auc": 0.65,
+    "min_equal_opp_tpr_di": 0.8,
+    "max_ece_limit": 0.05
+  },
+  "performance_drift": {
+    "reference_2022_2025": {
+      "n": 3874,
+      "accounts": 619,
+      "actual_viral_rate": 0.2192,
+      "mean_pred_prob": 0.2205,
+      "roc_auc": 0.6537,
+      "pr_auc": 0.3604,
+      "brier": 0.1614,
+      "ece_10bin": 0.0203,
+      "f1_at_global": 0.4082
+    },
+    "current_2026": {
+      "n": 2727,
+      "accounts": 568,
+      "actual_viral_rate": 0.1738,
+      "mean_pred_prob": 0.1722,
+      "roc_auc": 0.7221,
+      "pr_auc": 0.3707,
+      "brier": 0.1289,
+      "ece_10bin": 0.0121,
+      "f1_at_global": 0.4163
+    },
+    "roc_auc_delta": 0.0684,
+    "brier_delta": -0.0325,
+    "viral_base_rate_shift_pp": -4.54,
+    "prediction_psi": 0.498
+  },
+  "feature_drift": [
+    {
+      "feature": "ens_prob (Model Prediction Output)",
+      "type": "prediction",
+      "psi": 0.498,
+      "detail": "KS=0.2885 (p=7.13e-118), Wasserstein=0.0485",
+      "status": "DRIFT_ALERT"
+    },
+    {
+      "feature": "quality_score",
+      "type": "numeric",
+      "psi": 0.0065,
+      "detail": "Ref mean=6.92, Cur mean=6.92, KS=0.009, Wass=0.02",
+      "status": "STABLE"
+    },
+    {
+      "feature": "word_count",
+      "type": "numeric",
+      "psi": 0.023,
+      "detail": "Ref mean=59.69, Cur mean=55.36, KS=0.060, Wass=4.78",
+      "status": "STABLE"
+    },
+    {
+      "feature": "caption_char_len",
+      "type": "numeric",
+      "psi": 0.0555,
+      "detail": "Ref mean=439.29, Cur mean=388.82, KS=0.083, Wass=52.77",
+      "status": "STABLE"
+    },
+    {
+      "feature": "hashtag_count",
+      "type": "numeric",
+      "psi": 1.223,
+      "detail": "Ref mean=10.52, Cur mean=5.87, KS=0.426, Wass=4.94",
+      "status": "DRIFT_ALERT"
+    },
+    {
+      "feature": "post_age_days",
+      "type": "numeric",
+      "psi": 8.2801,
+      "detail": "Ref mean=475.13, Cur mean=13.82, KS=0.975, Wass=461.32",
+      "status": "EXPECTED_RECENCY_SHIFT"
+    },
+    {
+      "feature": "media_type_label",
+      "type": "categorical",
+      "psi": 0.0653,
+      "detail": "TVD=0.0905 across 3 -> 3 categories",
+      "status": "STABLE"
+    },
+    {
+      "feature": "sentimental_goal",
+      "type": "categorical",
+      "psi": 0.0395,
+      "detail": "TVD=0.0901 across 6 -> 6 categories",
+      "status": "STABLE"
+    },
+    {
+      "feature": "has_text_overlay_int",
+      "type": "categorical",
+      "psi": 0.0931,
+      "detail": "TVD=0.1508 across 2 -> 2 categories",
+      "status": "STABLE"
+    },
+    {
+      "feature": "language",
+      "type": "categorical",
+      "psi": 0.015,
+      "detail": "TVD=0.0584 across 2 -> 2 categories",
+      "status": "STABLE"
+    },
+    {
+      "feature": "creator_tier",
+      "type": "protected_subgroup",
+      "psi": 0.0954,
+      "detail": "TVD=0.1171 (mix shift toward Nano/Micro/Unlinked in 2026)",
+      "status": "STABLE"
+    }
+  ],
+  "fairness_drift": {
+    "reference_2022_2025": {
+      "n_posts": 3874,
+      "global_policy": {
+        "tpr_di_ratio": 0.401,
+        "dp_ratio": 0.6971,
+        "fnr_gap_pp": 47.36,
+        "evaluated_tiers": [
+          "Macro (100K-1M)",
+          "Mega (1M+)",
+          "Micro (10K-100K)",
+          "Nano (<10K)"
+        ],
+        "by_group": {
+          "Macro (100K-1M)": {
+            "selection_rate": 0.4877,
+            "tpr": 0.5175,
+            "fnr": 0.4825,
+            "fpr": 0.476
+          },
+          "Mega (1M+)": {
+            "selection_rate": 0.3787,
+            "tpr": 0.3171,
+            "fnr": 0.6829,
+            "fpr": 0.3984
+          },
+          "Micro (10K-100K)": {
+            "selection_rate": 0.4212,
+            "tpr": 0.6483,
+            "fnr": 0.3517,
+            "fpr": 0.3566
+          },
+          "Nano (<10K)": {
+            "selection_rate": 0.5432,
+            "tpr": 0.7907,
+            "fnr": 0.2093,
+            "fpr": 0.4467
+          }
+        }
+      },
+      "mitigated_policy": {
+        "tpr_di_ratio": 0.7909,
+        "dp_ratio": 0.63,
+        "fnr_gap_pp": 14.83,
+        "evaluated_tiers": [
+          "Macro (100K-1M)",
+          "Mega (1M+)",
+          "Micro (10K-100K)",
+          "Nano (<10K)"
+        ],
+        "by_group": {
+          "Macro (100K-1M)": {
+            "selection_rate": 0.6552,
+            "tpr": 0.6228,
+            "fnr": 0.3772,
+            "fpr": 0.6678
+          },
+          "Mega (1M+)": {
+            "selection_rate": 0.5325,
+            "tpr": 0.561,
+            "fnr": 0.439,
+            "fpr": 0.5234
+          },
+          "Micro (10K-100K)": {
+            "selection_rate": 0.4128,
+            "tpr": 0.6356,
+            "fnr": 0.3644,
+            "fpr": 0.3494
+          },
+          "Nano (<10K)": {
+            "selection_rate": 0.4486,
+            "tpr": 0.7093,
+            "fnr": 0.2907,
+            "fpr": 0.3469
+          }
+        }
+      },
+      "all_tiers": [
+        {
+          "tier": "Nano (<10K)",
+          "n": 613,
+          "actual_viral_rate": 0.2806,
+          "roc_auc": 0.7388,
+          "mitigated_tpr": 0.7093,
+          "mitigated_fnr": 0.2907,
+          "mitigated_fpr": 0.3469,
+          "mitigated_selection_rate": 0.4486
+        },
+        {
+          "tier": "Micro (10K-100K)",
+          "n": 1066,
+          "actual_viral_rate": 0.2214,
+          "roc_auc": 0.6933,
+          "mitigated_tpr": 0.6356,
+          "mitigated_fnr": 0.3644,
+          "mitigated_fpr": 0.3494,
+          "mitigated_selection_rate": 0.4128
+        },
+        {
+          "tier": "Macro (100K-1M)",
+          "n": 406,
+          "actual_viral_rate": 0.2808,
+          "roc_auc": 0.4962,
+          "mitigated_tpr": 0.6228,
+          "mitigated_fnr": 0.3772,
+          "mitigated_fpr": 0.6678,
+          "mitigated_selection_rate": 0.6552
+        },
+        {
+          "tier": "Mega (1M+)",
+          "n": 169,
+          "actual_viral_rate": 0.2426,
+          "roc_auc": 0.5467,
+          "mitigated_tpr": 0.561,
+          "mitigated_fnr": 0.439,
+          "mitigated_fpr": 0.5234,
+          "mitigated_selection_rate": 0.5325
+        },
+        {
+          "tier": "Unlinked_Followers",
+          "n": 1620,
+          "actual_viral_rate": 0.1765,
+          "roc_auc": 0.636,
+          "mitigated_tpr": 0.5909,
+          "mitigated_fnr": 0.4091,
+          "mitigated_fpr": 0.4003,
+          "mitigated_selection_rate": 0.434
+        }
+      ]
+    },
+    "current_2026": {
+      "n_posts": 2727,
+      "global_policy": {
+        "tpr_di_ratio": 0.7702,
+        "dp_ratio": 0.864,
+        "fnr_gap_pp": 13.41,
+        "evaluated_tiers": [
+          "Macro (100K-1M)",
+          "Mega (1M+)",
+          "Micro (10K-100K)",
+          "Nano (<10K)"
+        ],
+        "by_group": {
+          "Macro (100K-1M)": {
+            "selection_rate": 0.2755,
+            "tpr": 0.4493,
+            "fnr": 0.5507,
+            "fpr": 0.2222
+          },
+          "Mega (1M+)": {
+            "selection_rate": 0.24,
+            "tpr": 0.5833,
+            "fnr": 0.4167,
+            "fpr": 0.1746
+          },
+          "Micro (10K-100K)": {
+            "selection_rate": 0.2778,
+            "tpr": 0.5691,
+            "fnr": 0.4309,
+            "fpr": 0.2212
+          },
+          "Nano (<10K)": {
+            "selection_rate": 0.2632,
+            "tpr": 0.5118,
+            "fnr": 0.4882,
+            "fpr": 0.2115
+          }
+        }
+      },
+      "mitigated_policy": {
+        "tpr_di_ratio": 0.5984,
+        "dp_ratio": 0.5796,
+        "fnr_gap_pp": 30.12,
+        "evaluated_tiers": [
+          "Macro (100K-1M)",
+          "Mega (1M+)",
+          "Micro (10K-100K)",
+          "Nano (<10K)"
+        ],
+        "by_group": {
+          "Macro (100K-1M)": {
+            "selection_rate": 0.3605,
+            "tpr": 0.5797,
+            "fnr": 0.4203,
+            "fpr": 0.2933
+          },
+          "Mega (1M+)": {
+            "selection_rate": 0.32,
+            "tpr": 0.75,
+            "fnr": 0.25,
+            "fpr": 0.2381
+          },
+          "Micro (10K-100K)": {
+            "selection_rate": 0.2725,
+            "tpr": 0.5528,
+            "fnr": 0.4472,
+            "fpr": 0.218
+          },
+          "Nano (<10K)": {
+            "selection_rate": 0.209,
+            "tpr": 0.4488,
+            "fnr": 0.5512,
+            "fpr": 0.159
+          }
+        }
+      },
+      "all_tiers": [
+        {
+          "tier": "Nano (<10K)",
+          "n": 737,
+          "actual_viral_rate": 0.1723,
+          "roc_auc": 0.7187,
+          "mitigated_tpr": 0.4488,
+          "mitigated_fnr": 0.5512,
+          "mitigated_fpr": 0.159,
+          "mitigated_selection_rate": 0.209
+        },
+        {
+          "tier": "Micro (10K-100K)",
+          "n": 756,
+          "actual_viral_rate": 0.1627,
+          "roc_auc": 0.7495,
+          "mitigated_tpr": 0.5528,
+          "mitigated_fnr": 0.4472,
+          "mitigated_fpr": 0.218,
+          "mitigated_selection_rate": 0.2725
+        },
+        {
+          "tier": "Macro (100K-1M)",
+          "n": 294,
+          "actual_viral_rate": 0.2347,
+          "roc_auc": 0.6708,
+          "mitigated_tpr": 0.5797,
+          "mitigated_fnr": 0.4203,
+          "mitigated_fpr": 0.2933,
+          "mitigated_selection_rate": 0.3605
+        },
+        {
+          "tier": "Mega (1M+)",
+          "n": 75,
+          "actual_viral_rate": 0.16,
+          "roc_auc": 0.8228,
+          "mitigated_tpr": 0.75,
+          "mitigated_fnr": 0.25,
+          "mitigated_fpr": 0.2381,
+          "mitigated_selection_rate": 0.32
+        },
+        {
+          "tier": "Unlinked_Followers",
+          "n": 865,
+          "actual_viral_rate": 0.1653,
+          "roc_auc": 0.7137,
+          "mitigated_tpr": 0.5804,
+          "mitigated_fnr": 0.4196,
+          "mitigated_fpr": 0.2327,
+          "mitigated_selection_rate": 0.2902
+        }
+      ]
+    }
+  },
+  "alerts": [
+    {
+      "severity": "ALERT",
+      "message": "2026 mitigated Equal-Opportunity TPR DI (0.5984) drifted below 0.80 threshold; schedule Equalized-Odds cutoff recalibration."
+    },
+    {
+      "severity": "ALERT",
+      "message": "Covariate drift alert on 'ens_prob (Model Prediction Output)' (PSI=0.4980 >= 0.25)."
+    },
+    {
+      "severity": "ALERT",
+      "message": "Covariate drift alert on 'hashtag_count' (PSI=1.2230 >= 0.25)."
+    }
+  ]
+}

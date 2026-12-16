@@ -81,7 +81,7 @@ class TestModule3PipelineAndGovernance(unittest.TestCase):
         parquet = resolve_data_dir() / "final" / "capstone_instagram_final.parquet"
         if not parquet.exists():
             self.skipTest("Live capstone_instagram_final.parquet not present in container test-only run.")
-        res = run_validation_suite(parquet)
+        res = run_validation_suite(parquet, write_reports=False)
         self.assertTrue(res["success"], f"GX contract failed: {res['statistics']}")
 
 

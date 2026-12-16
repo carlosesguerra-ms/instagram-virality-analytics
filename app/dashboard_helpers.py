@@ -28,6 +28,7 @@ for _p in (str(APP_DIR), str(SRC_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from explanation_store import ExplanationStore  # noqa: E402
 from schemas import ViralityPredictionRequest  # noqa: E402
 
 FEATURE_PLAIN_LABELS: Dict[str, str] = {
@@ -246,21 +247,50 @@ def load_reports() -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict
     return bench, fair, xai, bias
 
 
+def load_monitoring_and_store(limit: int = 25) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any], List[Dict[str, Any]]]:
+    """Load drift monitoring, automated retraining status, and audit Explanation Store records."""
+    rdir = REPO_ROOT / "reports"
+    mon_p = rdir / "monitoring_report.json"
+    ret_p = rdir / "retraining_status.json"
+    monitoring = json.loads(mon_p.read_text(encoding="utf-8")) if mon_p.exists() else {}
+    retraining = json.loads(ret_p.read_text(encoding="utf-8")) if ret_p.exists() else {}
+    store = ExplanationStore()
+    return monitoring, retraining, store.summarize(), store.read_recent(limit=limit)
+
+
 def load_champion_bundle():
     """Load the serialized Module 4 champion meta-ensemble artifact."""
     return joblib.load(REPO_ROOT / "models" / "virality_champion_v1.joblib")
 
 
-def score_validated_payload(bundle: Any, payload_dict: Dict[str, Any], top_k: int = 8) -> Dict[str, Any]:
+def score_validated_payload(
+    bundle: Any,
+    payload_dict: Dict[str, Any],
+    top_k: int = 8,
+    record_explanation: bool = False,
+    source: str = "streamlit_scorer",
+) -> Dict[str, Any]:
     """Validate incoming draft inputs via Pydantic extra='forbid' firewall and score via Champion bundle."""
+    import time
+
+    t0 = time.perf_counter()
     req = ViralityPredictionRequest(**payload_dict)
     raw_res = bundle.explain_and_recommend_single(req.model_dump(), top_k=top_k)
+    latency_ms = (time.perf_counter() - t0) * 1000.0
     enriched = copy.deepcopy(raw_res)
     enriched["validated_request"] = req.model_dump()
     for drv in enriched["top_local_treeshap_drivers"]:
         drv["plain_label"] = humanize_feature_name(drv["feature"])
     for cf in enriched["counterfactual_recommendations"]:
         cf["neutral_scenario"] = neutralize_counterfactual_label(cf["action"])
+    if record_explanation:
+        entry = ExplanationStore().log_prediction(
+            payload=enriched["validated_request"],
+            prediction=enriched,
+            source=source,
+            latency_ms=latency_ms,
+        )
+        enriched["explanation_id"] = entry["explanation_id"]
     return enriched
 
 
